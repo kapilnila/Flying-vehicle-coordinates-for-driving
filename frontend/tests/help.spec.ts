@@ -23,7 +23,7 @@ for (const deployment of deployments) {
       page.on('request', request => {if (request.method() === 'POST') posts++;});
       await page.goto(deployment.url!);
       await page.getByRole('button', {name: /Help/}).click();
-      await expect(page.getByRole('heading', {name: 'Get started with Spatial ID.'})).toBeVisible();
+      await expect(page.getByRole('heading', {name: 'Field guide'})).toBeVisible();
       await expect(page.getByRole('button', {name: /Test Lab/})).toHaveCount(deployment.hosted ? 0 : 1);
       await expect(page.getByText(deployment.publicApi ? 'Public vehicle access is enabled.' : 'Public access is disabled.', {exact: false})).toBeVisible();
       await page.getByRole('button', {name: 'Copy base URL'}).click();

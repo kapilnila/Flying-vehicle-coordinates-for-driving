@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
+import {Icon} from './Icons';
 
 type Location = {latitude: number; longitude: number; accuracy: number; timestamp: number};
 type Props = {
@@ -78,12 +79,12 @@ export function CurrentLocation({latitude, longitude, disabled, onLocation, onBu
   return <div className="current-location">
     <div className="actions">
       <button type="button" disabled={disabled || pending} onClick={locate}>
+        <Icon name="location" size={16}/>
         {pending ? 'Finding location…' : 'Use my current location'}
       </button>
       {pending && <button type="button" onClick={cancel}>Cancel location</button>}
     </div>
-    <p className="muted">Use this device’s location to fill coordinates and capture time.
-      Review altitude and speed before saving with Generate IDs.</p>
+    <p className="muted">Fill coordinates from this device. Review altitude and speed below.</p>
     {pending && <p role="status">Waiting for your device’s location permission or reading.</p>}
     {matches && <p role="status">Location filled · Reported accuracy ±{Math.ceil(sample.accuracy)} m
       · Captured {new Date(sample.timestamp).toLocaleString()}</p>}

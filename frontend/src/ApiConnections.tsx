@@ -184,8 +184,8 @@ export function ApiConnections({initialToken=''}:{initialToken?:string}){
       </div><div className="actions"><button disabled={busy}>Apply connection</button>
         <button type="button" disabled={busy} onClick={()=>void run(testConnection)}>Test connection</button>
         <button type="button" disabled={busy} onClick={()=>{setDraftBase(window.location.origin);setDraftToken('')}}>Use this dashboard address</button></div></fieldset></form>
-      <p className="muted">Active API: <code>{connection.base}</code>. Apply edits before testing. This console calls the API directly from your browser; other dashboard pages use their existing connection.</p>
-      <p className="muted">Remote services must allow this website’s origin through CORS. Use HTTPS from an HTTPS dashboard. Tokens are never saved to browser storage or included in copied commands.</p>
+      <p className="muted connection-origin">Active connection <code>{connection.base}</code><span>Credentials stay in this page session.</span></p>
+      <details className="connection-notes"><summary>Connection notes</summary><p>Apply edited settings before testing. These settings affect this console; other dashboard pages keep their existing connection. Remote services need browser CORS access, and an HTTPS dashboard needs HTTPS endpoints. Tokens are kept in memory and masked in copied commands.</p></details>
     </section>
     {error&&<div className="message error" role="alert">{error} {error==='Failed to fetch'&&'Check connectivity, CORS, and HTTPS settings.'}</div>}
     {notice&&<div className="message success" role="status">{notice}</div>}

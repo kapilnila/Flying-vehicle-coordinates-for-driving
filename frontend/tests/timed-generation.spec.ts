@@ -30,7 +30,7 @@ test('optional one-minute run saves one ID every five seconds with unique keys a
   await page.getByRole('button', {name: 'Start timed generation'}).click();
   await expect(progress(page)).toContainText('1 IDs saved');
   await expect(page.getByLabel('latitude', {exact: true})).toBeDisabled();
-  await expect(page.getByRole('button', {name: 'Generate IDs →'})).toBeDisabled();
+  await expect(page.getByRole('button', {name: 'Generate IDs'})).toBeDisabled();
   for (let i = 2; i <= 12; i++) {
     await page.clock.runFor(5000);
     await expect(progress(page)).toContainText(`${i} IDs saved`);
@@ -41,7 +41,7 @@ test('optional one-minute run saves one ID every five seconds with unique keys a
   expect(sent).toHaveLength(12);
   expect(new Set(sent.map(item => item.key)).size).toBe(12);
   expect(sent.every(item => item.body.count === 1 && item.body.latitude === 12.9716)).toBe(true);
-  await expect(page.getByRole('button', {name: 'Generate IDs →'})).toBeEnabled();
+  await expect(page.getByRole('button', {name: 'Generate IDs'})).toBeEnabled();
 });
 
 test('Stop allows one pending request to finish without overlapping or scheduling more', async ({page}) => {
@@ -120,7 +120,7 @@ test('navigation stops generation and returning does not restart it', async ({pa
   await page.locator('nav').getByRole('button', {name: /Generate/}).click();
   expect(requests).toBe(1);
   await expect(page.getByRole('checkbox', {name: /Generate continuously/})).not.toBeChecked();
-  await expect(page.getByRole('button', {name: 'Generate IDs →'})).toBeEnabled();
+  await expect(page.getByRole('button', {name: 'Generate IDs'})).toBeEnabled();
 });
 
 test('failed submissions stop instead of automatically retrying', async ({page}) => {

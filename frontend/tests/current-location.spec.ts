@@ -22,7 +22,7 @@ test('location fills coordinates on click and is saved only after Generate', asy
   await expect(page.getByLabel('altitude_m', {exact: true})).toHaveValue('120.4');
   await expect(page.getByLabel('altitude_reference', {exact: true})).toHaveValue('unknown');
   expect(submissions).toHaveLength(0);
-  await page.getByRole('button', {name: 'Generate IDs →'}).click();
+  await page.getByRole('button', {name: 'Generate IDs'}).click();
   await expect(page.getByText('Committed to durable history.')).toBeVisible();
   expect(submissions[0]).toMatchObject({latitude: 51.5074, longitude: -0.1278});
   expect(submissions[0].captured_at_ms).toBeGreaterThan(0);
@@ -39,7 +39,7 @@ for (const [code, message] of [[1, 'permission was denied'], [2, 'could not dete
     await page.getByRole('button', {name: 'Use my current location'}).click();
     await expect(page.getByRole('alert')).toContainText(message);
     await expect(page.getByLabel('latitude', {exact: true})).toHaveValue('12.9716');
-    await expect(page.getByRole('button', {name: 'Generate IDs →'})).toBeEnabled();
+    await expect(page.getByRole('button', {name: 'Generate IDs'})).toBeEnabled();
   });
 }
 
@@ -53,7 +53,7 @@ test('late reading cannot overwrite manual edits or a cancelled request', async 
   });
   await page.goto('/');
   await page.getByRole('button', {name: 'Use my current location'}).click();
-  await expect(page.getByRole('button', {name: 'Generate IDs →'})).toBeDisabled();
+  await expect(page.getByRole('button', {name: 'Generate IDs'})).toBeDisabled();
   await page.getByLabel('latitude', {exact: true}).fill('5');
   await page.evaluate(() => (window as any).resolveLocation());
   await expect(page.getByLabel('latitude', {exact: true})).toHaveValue('5');

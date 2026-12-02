@@ -10,7 +10,7 @@ test('monitor saved fleet, search nearby, follow, and recover from disconnect', 
   }
   await page.goto('/');
   await page.getByRole('button',{name:/Operations/}).click();
-  await expect(page.getByRole('heading',{name:'Your fleet, in view.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Fleet overview'})).toBeVisible();
   await page.getByLabel('Filter fleet').fill(prefix);
   const row=page.locator('tbody tr').filter({hasText:`${prefix}-A`});
   await expect(row).toBeVisible();

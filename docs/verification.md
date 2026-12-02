@@ -3,6 +3,28 @@
 Executed locally through 2 December 2026. These are measured smoke-test results, not
 production capacity guarantees. No hosted CI execution is claimed.
 
+## Fieldwork interface checks — 2 December 2026
+
+The redesigned local dashboard passed its production TypeScript/Vite build and
+31 Chromium tests. Nine tests requiring separate Help verification servers,
+hosted/public deployment configurations, operator credentials, or the dedicated
+timed-API flag were skipped. Generation, history, trajectory analysis, live maps,
+location-permission failures, timed generation, fleet recovery, and external
+import retry behavior were exercised by the enabled tests.
+
+The new workspace checks cover the keyboard tool switcher, Escape/focus
+restoration, changing unsaved coordinate previews without POST requests,
+locally bundled fonts, real plot zoom/fit controls, and page overflow across the
+screens at 390 px. Desktop and mobile screenshots were reviewed; observations
+led to refinements in panel alignment, short-window navigation, and the skip link.
+The design source notes and font attribution are in
+[frontend/DESIGN.md](../frontend/DESIGN.md).
+
+After the visual refinements, six focused workspace/API tests passed again,
+including skip-link focus, modal keyboard behavior, import replay, pagination,
+credential isolation, and mobile layout. The final build emits the font files
+and their license documents under `/assets/` for local delivery.
+
 ## API Connections checks — 2 December 2026
 
 The production TypeScript/Vite build passed. Four focused Chromium cases passed

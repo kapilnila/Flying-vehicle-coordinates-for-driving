@@ -8,7 +8,7 @@ test('public hosted dashboard needs no token and keeps operator logs private', a
   await expect(page.getByText('1 backend ready', {exact: true})).toBeVisible();
   const vehicle = 'public-' + Date.now();
   await page.getByLabel('vehicle_id', {exact: true}).fill(vehicle);
-  await page.getByRole('button', {name: 'Generate IDs →'}).click();
+  await page.getByRole('button', {name: 'Generate IDs'}).click();
   await expect(page.getByRole('status')).toContainText('Committed');
   await page.getByRole('button', {name: /History/}).click();
   await page.getByRole('button', {name: 'Search history'}).click();

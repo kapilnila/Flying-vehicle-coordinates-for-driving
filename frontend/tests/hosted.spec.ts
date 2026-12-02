@@ -15,7 +15,7 @@ test('hosted dashboard authenticates vehicle operations and displays one backend
   await page.getByRole('button', {name: /Generate/}).first().click();
   const vehicle = `HOSTED-${Date.now()}`;
   await page.getByLabel('vehicle_id', {exact: true}).fill(vehicle);
-  await page.getByRole('button', {name: 'Generate IDs →'}).click();
+  await page.getByRole('button', {name: 'Generate IDs'}).click();
   await expect(page.getByRole('status')).toContainText('Committed');
   await page.getByRole('button', {name: /History/}).click();
   await page.getByRole('button', {name: 'Search history'}).click();

@@ -118,21 +118,21 @@ export function ExternalTelemetry({destination,token,onBusy}:{destination:string
   function downloadReport(){const url=URL.createObjectURL(new Blob([JSON.stringify({results:report,attempted:report.length,total:rows.length},null,2)],{type:'application/json'}));
     const link=document.createElement('a');link.href=url;link.download='telemetry-import-report.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   return <section className="panel external-telemetry"><h2>Import external GPS / fleet data</h2>
-    <p>Fetch a JSON feed or paste its response, map the source fields, then preview and import. Destination: <code>{destination}</code>.</p>
-    <fieldset disabled={busy} className="generation-fields"><div className="fields">
+    <p className="import-destination">Destination <code>{destination}</code><span>Preview first. Import when the observations are ready.</span></p>
+    <fieldset disabled={busy} className="generation-fields"><div className="import-grid"><div className="import-source"><h3>Source feed</h3><div className="fields">
       <label>Source API URL<input aria-label="Source API URL" type="url" placeholder="https://fleet.example.com/positions" value={source} onChange={e=>{setSource(e.target.value);invalidate()}}/></label>
       <label>Source authentication<select aria-label="Source authentication" value={auth} onChange={e=>{setAuth(e.target.value);setSecret('');invalidate()}}><option value="none">None</option><option value="bearer">Bearer token</option><option value="api-key">X-API-Key</option></select></label>
       {auth!=='none'&&<label>Source credential<input aria-label="Source credential" type="password" autoComplete="off" value={secret} onChange={e=>{setSecret(e.target.value);invalidate()}}/></label>}
     </div><div className="actions"><button disabled={!source} onClick={()=>void action(fetchSource)}>Fetch external data</button>
       <button onClick={()=>{setJson(example);setArrayPath('vehicles');setMapping(fields);setTimeFormat('milliseconds');setSpeedUnit('mps');setReference('unknown');invalidate()}}>Load sample JSON</button></div>
-    <p className="muted">Fetching only reads the source. The source must allow browser CORS access; otherwise paste its JSON response. Source credentials go only to the configured source, and destination credentials go only to the destination. Redirects are rejected.</p>
+    <p className="muted">Fetching reads the source without saving. If the provider blocks browser access, paste its JSON response below.</p>
     <label>Source JSON<textarea aria-label="Source JSON" rows={10} value={json} placeholder="Paste a JSON API response" onChange={e=>{setJson(e.target.value);invalidate()}}/></label>
-    <div className="fields"><label>Records array path<input aria-label="Records array path" value={arrayPath} onChange={e=>{setArrayPath(e.target.value);invalidate()}} placeholder="vehicles or data.positions; empty for root array"/></label>
+    </div><div className="import-mapping"><h3>Observation mapping</h3><div className="fields"><label>Records array path<input aria-label="Records array path" value={arrayPath} onChange={e=>{setArrayPath(e.target.value);invalidate()}} placeholder="vehicles or data.positions; empty for root array"/></label>
       <label>Capture time format<select aria-label="Capture time format" value={timeFormat} onChange={e=>{setTimeFormat(e.target.value);invalidate()}}><option value="milliseconds">Unix milliseconds</option><option value="seconds">Unix seconds</option><option value="iso">ISO 8601 with timezone</option></select></label>
       <label>Source speed unit<select aria-label="Source speed unit" value={speedUnit} onChange={e=>{setSpeedUnit(e.target.value);invalidate()}}><option value="mps">Metres per second</option><option value="kmh">Kilometres per hour</option></select></label>
       <label>Source altitude reference<select aria-label="Source altitude reference" value={reference} onChange={e=>{setReference(e.target.value as 'unknown'|'msl');invalidate()}}><option value="unknown">Unknown</option><option value="msl">Mean sea level</option></select></label>
       {Object.keys(mapping).map(name=><label key={name}>Map {name}<input aria-label={`Map ${name}`} value={mapping[name as keyof Mapping]} onChange={e=>{setMapping({...mapping,[name]:e.target.value});invalidate()}}/></label>)}
-    </div><p className="muted">Field paths use dots, such as position.latitude. Altitude must be in metres. All fields are required except vehicle_class, which defaults to 0. Source IDs are not used as spatial IDs.</p>
+    </div><p className="muted">Use dot paths, such as position.latitude. Altitude is in metres; vehicle_class defaults to 0. Other mapped fields are required.</p></div></div>
     <div className="actions"><button disabled={!json} onClick={()=>void action(preview)}>Preview mapped observations</button>
       <button className="primary" disabled={!rows.length} onClick={()=>void action(importRows)}>Import {rows.length||''} observations</button></div></fieldset>
     {busy&&<div className="actions"><p role="status">Processing telemetry…</p><button onClick={()=>controller.current?.abort()}>Cancel telemetry operation</button></div>}
@@ -141,6 +141,6 @@ export function ExternalTelemetry({destination,token,onBusy}:{destination:string
     {rows.length>0&&<><h3>Validated preview</h3><p>{rows.length} observations · destination {destination}. Import saves each observation in its own transaction; a run can partially complete.</p>
       <pre aria-label="Mapped telemetry preview" tabIndex={0}>{JSON.stringify(rows.map(r=>r.payload),null,2)}</pre></>}
     {report.length>0&&<><h3>Import results</h3><pre aria-label="Telemetry import results" tabIndex={0}>{JSON.stringify(report,null,2)}</pre><button onClick={downloadReport}>Download import report</button></>}
-    <p className="muted">Limits: 2 MiB source, 100 observations per run, 60-second import deadline. An unchanged normalized observation reuses the same idempotency key across retries and reloads. Unknown outcomes must be resolved by retrying; do not alter those observations first. Feed pagination and unattended synchronization require a source-specific integration.</p>
+    <details><summary>Import limits and retry behavior</summary><p>Each run accepts up to 2 MiB and 100 observations, with a 60-second deadline. Unchanged observations reuse their idempotency keys across retries and reloads. Resolve unknown outcomes by retrying the original preview before editing it. Each observation commits separately. Source credentials go only to the source; destination credentials go only to the destination, and redirects are rejected. Feed pagination and unattended synchronization require a source-specific integration.</p></details>
   </section>;
 }

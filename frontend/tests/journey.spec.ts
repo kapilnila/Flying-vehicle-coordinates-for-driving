@@ -5,10 +5,10 @@ test('generate, decode, retrieve history, and retry without duplicates',async({p
  const vehicle=`E2E-${Date.now()}`;
  await page.getByLabel('vehicle_id',{exact:true}).fill(vehicle);
  await page.getByLabel('altitude_reference',{exact:true}).selectOption('msl');
- await page.getByRole('button',{name:'Generate IDs →'}).click();
+ await page.getByRole('button',{name:'Generate IDs'}).click();
  await expect(page.getByRole('status')).toContainText('Committed');
  const first=await page.locator('.id-item').first().innerText();
- await page.getByRole('button',{name:'Generate IDs →'}).click();
+ await page.getByRole('button',{name:'Generate IDs'}).click();
  await expect(page.locator('.id-item').first()).toContainText(first.replace('↗','').trim());
  await page.locator('.id-item').first().click();
  await expect(page.locator('.details')).toContainText('timestamp');
@@ -43,7 +43,7 @@ test('test lab launches a bounded run and exposes its report',async({page})=>{
  await page.getByLabel('Test access token').fill(process.env.TEST_TOKEN!);
  await page.getByLabel('duration',{exact:true}).fill('2');
  await page.getByLabel('total ids',{exact:true}).fill('100');
- await page.getByRole('button',{name:'Start test →'}).click();
+ await page.getByRole('button',{name:'Start test'}).click();
  await expect(page.locator('.badge').filter({hasText:'completed'})).toBeVisible({timeout:20000});
  await expect(page.locator('pre')).toContainText('"duplicate_ids": 0');
 });
@@ -58,7 +58,7 @@ test('trajectory screen connects valid events and reports an A star route',async
  await page.getByRole('button',{name:/Paths/}).first().click();
  await page.getByLabel('Path vehicle').fill(vehicle);
  await page.getByLabel('max_speed_mps').fill('20');
- await page.getByRole('button',{name:'Build path →'}).click();
+ await page.getByRole('button',{name:'Build path'}).click();
  await expect(page.getByText('A* ROUTE FOUND')).toBeVisible();
  await expect(page.getByText('Connected segments').locator('..').locator('strong')).toHaveText('2');
  await expect(page.getByRole('img',{name:'Relative trajectory plot'})).toBeVisible();

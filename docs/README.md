@@ -38,6 +38,7 @@ The root [README](../README.md) is the project overview and fastest demo path.
 | Trajectory rules and A* heuristic | [trajectory.md](trajectory.md) |
 | Fleet visibility, freshness and nearby queries | [fleet-monitoring.md](fleet-monitoring.md) |
 | API console and external telemetry import | [api-connections.md](api-connections.md) |
+| Interface structure and visual system | [frontend/DESIGN.md](../frontend/DESIGN.md) |
 | Schema and record lifecycle | [data-model.md](data-model.md) |
 | Environment and first run | [getting-started.md](getting-started.md) |
 | Backup, restore and incident handling | [operations.md](operations.md) |
