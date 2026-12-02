@@ -1,9 +1,51 @@
 # Verification report
 
-Executed locally through 21 October 2026. These are measured smoke-test results, not
+Executed locally through 2 December 2026. These are measured smoke-test results, not
 production capacity guarantees. No hosted CI execution is claimed.
 
-## Executed checks
+## API Connections checks — 2 December 2026
+
+The production TypeScript/Vite build passed. Four focused Chromium cases passed
+against the local gateway, with a mocked external GPS feed and a real
+PostgreSQL-backed import destination. They covered service connection checks,
+generation replay, saved-record reads, paginated collection, text metrics,
+mobile overflow, external mapping and unit/time conversion, source/destination
+credential isolation, validation before writes, 100-row bounds, HTTP errors,
+masked cURL commands, and console settings clearing on reload/navigation.
+
+The uncertain-commit scenario saved a source observation, dropped its HTTP
+response, and retried with the same normalized payload/key. The original ID was
+replayed and history contained exactly one record. Five existing browser
+generation, history, trajectory, Test Lab, and Operations journeys also passed.
+Desktop/import and mobile screenshots were reviewed. No real provider credentials
+were used, and no unattended feed synchronization is claimed.
+
+Initial container checks lacked secure-context APIs at the internal gateway
+hostname. The focused test browser now treats only that test address as secure
+to match localhost/HTTPS; application security settings are unchanged.
+
+## Fleet monitoring checks — 2 December 2026
+
+The Operations increment passed 14 focused Windows Python 3.11 API tests and the
+complete 134-test Linux Python 3.12 suite, including real HTTP tests across both
+PostgreSQL-backed replicas. Frontend TypeScript and the Vite production build
+passed. The rebuilt gateway and fleet endpoint returned HTTP 200. Earlier results
+below retain their original scope; older benchmark numbers were not remeasured.
+
+Eleven existing Chromium journey/live-map tests passed. The new Operations
+journey passed after fixing a latest-record query timeout, then passed again
+with an exact reconnect-state assertion. It exercised real PostgreSQL ingestion,
+nearby exclusion of stale/self observations, following, disconnect retention,
+successful retry, and mobile layout. Desktop and mobile screenshots were reviewed.
+
+The PostgreSQL query review found that an OR-based comparison filtered thousands
+of historical rows per vehicle lookup. On roughly 30,600 named event rows,
+`EXPLAIN (ANALYZE, BUFFERS)` measured about 16.18 seconds before the correction and
+0.74 seconds with an indexed `(captured_at_ms, id)` row-value range comparison.
+The full 134-test suite passed again after that change. These are development
+samples, not a large-fleet capacity guarantee.
+
+## Earlier executed checks — October 2026
 
 | Check | Result |
 |---|---|

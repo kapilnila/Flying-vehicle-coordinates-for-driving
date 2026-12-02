@@ -369,6 +369,39 @@ class RecordStore:
             next_cursor = base64.urlsafe_b64encode(json_text([last["captured_at_ms"], last["id"]]).encode()).decode().rstrip("=")
         return {"items": items, "next_cursor": next_cursor}
 
+    def fleet(self, limit=200, after=None):
+        """Latest capture-time observation per named vehicle; stable vehicle keyset pages."""
+        if type(limit) is not int or not 1 <= limit <= 1000:
+            raise ValidationError("limit must be between 1 and 1000")
+        if after is not None and not valid_vehicle_id(after):
+            raise ValidationError("invalid vehicle cursor")
+        with self.db.transaction(write=False) as c:
+            now = self.db.now(c)
+            rows = self.db.execute(c, """
+                SELECT r.payload FROM records r
+                WHERE r.vehicle_id IS NOT NULL AND r.vehicle_id > ?
+                AND NOT EXISTS (
+                    SELECT 1 FROM records newer WHERE newer.vehicle_id=r.vehicle_id
+                    AND (newer.captured_at_ms, newer.id) > (r.captured_at_ms, r.id))
+                ORDER BY r.vehicle_id LIMIT ?
+            """, (after or "", limit + 1)).fetchall()
+        items = [self._read_record(row[0]) for row in rows[:limit]]
+        return {"items": items, "next_cursor": items[-1]["vehicle_id"] if len(rows) > limit else None,
+                "observed_at_ms": now}
+
+    def nearby_candidates(self, maximum=10000):
+        """One bounded database snapshot; never silently claim a complete large-fleet search."""
+        with self.db.transaction(write=False) as c:
+            now = self.db.now(c)
+            rows = self.db.execute(c, """
+                SELECT r.payload FROM records r WHERE r.vehicle_id IS NOT NULL
+                AND NOT EXISTS (
+                    SELECT 1 FROM records newer WHERE newer.vehicle_id=r.vehicle_id
+                    AND (newer.captured_at_ms, newer.id) > (r.captured_at_ms, r.id))
+                ORDER BY r.vehicle_id LIMIT ?
+            """, (maximum + 1,)).fetchall()
+        return [self._read_record(row[0]) for row in rows[:maximum]], now, len(rows) > maximum
+
 
 @contextmanager
 def _sqlite_cursor(connection):

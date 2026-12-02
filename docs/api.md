@@ -91,10 +91,16 @@ time to advance. It does not split the batch or manufacture future time.
 | `GET /v1/vehicles/{vehicle}/export` | Streaming JSONL in capture-time/ID order |
 | `GET /v1/vehicles/{vehicle}/trajectory` | Classify bounded consecutive path segments |
 | `GET /v1/vehicles/{vehicle}/route` | Run A* over accepted directed segments |
+| `GET /v1/fleet` | Latest observation per named vehicle; `limit`, `after`, `stale_after_ms` |
+| `GET /v1/fleet/nearby` | Fresh positions within a ground radius; `latitude`, `longitude`, `radius_m`, `limit`, `exclude_vehicle`, `stale_after_ms` |
 
 History responses contain `items` and nullable `next_cursor`. Filters are
 inclusive. Export is not a snapshot; download failures must be retried and
 partial files discarded. Vehicle identifiers should be URL-encoded.
+
+Fleet responses include database snapshot time and per-observation freshness.
+Nearby results explicitly report scan and result truncation. See
+[Fleet monitoring](fleet-monitoring.md) for the complete contract and bounds.
 
 The trajectory endpoint accepts `window=earliest|latest`, defaulting to
 `earliest`. Latest selects the newest `limit` records by

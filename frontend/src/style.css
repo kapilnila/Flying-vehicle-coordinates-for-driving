@@ -36,3 +36,21 @@
 .timed-generation {margin-top:24px;padding-top:20px;border-top:1px solid #dce3ee}
 .timed-toggle {display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .timed-toggle input {width:auto;margin:0;flex:none}
+.operations{font-size:16px}.operations label,.operations .muted,.operations td,.operations th,.operations button{font-size:14px}
+.operations-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.operations-toolbar p[role=status]{flex-basis:100%;margin:0;color:#465e7c}
+.operations h2{margin-bottom:16px}.operations-summary{margin-top:24px}
+.fleet-plot{border:1px solid #dce3ee;border-radius:10px;background:linear-gradient(#f5f8fc,#edf3fb);padding:12px;margin-top:20px}
+.fleet-plot svg{width:100%;min-height:180px}.fleet-plot text{fill:#344d70;font-size:14px}
+.fleet-plot g{cursor:pointer}.fleet-plot g:focus circle{stroke:#142d50;stroke-width:4}
+.fleet-dot{stroke:white;stroke-width:2;fill:#208765}.fleet-dot.stale{fill:#a46b16}.fleet-dot.future{fill:#aa3854}
+.nearby-list{padding:0;list-style:none;max-height:280px;overflow:auto}.nearby-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dce3ee;padding:8px 0}
+.operations .table-scroll{max-height:600px;overflow:auto}.operations .actions{flex-wrap:wrap}
+@media(max-width:700px){.operations-toolbar{display:block}.operations .panel-title{flex-wrap:wrap;gap:12px}.operations .summary strong{font-size:24px}.nearby-list li{flex-wrap:wrap}}
+.api-connections{font-size:16px}.api-connections label,.api-connections .muted,.api-connections button,.api-connections td,.api-connections th{font-size:14px}
+.api-connections>.panel,.api-connections>.two-column{margin-bottom:24px}.api-connections .actions{flex-wrap:wrap;gap:8px}
+.api-connections textarea{display:block;width:100%;padding:12px;border:1px solid #cbd6e6;border-radius:7px;background:#f8faff;font:14px/1.6 monospace;color:#182f50;resize:vertical}
+.api-connections pre{max-width:100%;overflow:auto;white-space:pre;font-size:14px;line-height:1.6}
+.api-connections .api-request-path{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3fb;padding:12px;border-radius:7px}
+.api-response pre{max-height:600px}.api-response dd{overflow-wrap:anywhere}.api-connections .table-scroll{max-height:400px;overflow:auto}
+.api-connections code{overflow-wrap:anywhere}.api-connections .live-metrics{display:block}.api-connections .live-metrics>div{margin-bottom:12px}

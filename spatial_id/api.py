@@ -22,6 +22,7 @@ from .errors import ClockRegressionError, MalformedIdError, SequenceExhaustedErr
 from .request_log import RequestLog, VehicleRequestLogging
 from .storage import Conflict, Database, RecordStore, StorageUnavailable, json_text, valid_vehicle_id
 from .trajectory import astar_route, build_trajectory, trajectory_limits
+from .operations import fleet_page, nearby
 
 log = logging.getLogger(__name__)
 
@@ -106,7 +107,7 @@ def create_app(store=None, *, database_url=None, worker_id=None, token=None, ttl
         elif request.url.path == "/v1/config":
             required_token = None
         elif public_api and (request.url.path == "/stats" or request.url.path.split("/")[:3] in (
-                ["", "v1", "ids"], ["", "v1", "records"], ["", "v1", "vehicles"])):
+                ["", "v1", "ids"], ["", "v1", "records"], ["", "v1", "vehicles"], ["", "v1", "fleet"])):
             required_token = None
         elif not public_asset and request.url.path not in ("/livez", "/readyz", "/healthz", "/metrics"):
             required_token = api_token
@@ -227,6 +228,20 @@ def create_app(store=None, *, database_url=None, worker_id=None, token=None, ttl
     @app.get("/v1/vehicles/{vehicle}/records")
     async def history(vehicle: str, limit: int = 100, cursor: str | None = None, from_ms: int | None = None, to_ms: int | None = None):
         return await read_operation(app.state.store.history, vehicle, limit, cursor, from_ms, to_ms)
+
+    @app.get("/v1/fleet")
+    async def fleet(limit: int = Query(200, ge=1, le=1000), after: str | None = None,
+                    stale_after_ms: int = Query(60000, ge=1000, le=86400000)):
+        return await read_operation(fleet_page, app.state.store, limit, after, stale_after_ms)
+
+    @app.get("/v1/fleet/nearby")
+    async def fleet_nearby(latitude: float, longitude: float, radius_m: float = 1000,
+                           stale_after_ms: int = Query(60000, ge=1000, le=86400000),
+                           limit: int = Query(200, ge=1, le=1000), exclude_vehicle: str | None = None):
+        if exclude_vehicle is not None and not valid_vehicle_id(exclude_vehicle):
+            raise ValidationError("invalid excluded vehicle ID")
+        return await read_operation(nearby, app.state.store, latitude, longitude, radius_m,
+                                    stale_after_ms, limit, exclude_vehicle)
 
     @app.get("/v1/vehicles/{vehicle}/latest")
     async def latest(vehicle: str):

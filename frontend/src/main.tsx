@@ -3,6 +3,8 @@ import {Help, type HelpDestination} from './Help';
 import {TimedGeneration} from './TimedGeneration';
 import {CurrentLocation} from './CurrentLocation';
 import {LiveMap} from './LiveMap';
+import {Operations} from './Operations';
+import {ApiConnections} from './ApiConnections';
 import {RequestLog} from './RequestLog';
 import {PathPreview} from './PathPreview';
 import {createRoot} from 'react-dom/client';
@@ -10,8 +12,8 @@ import './style.css';
 
 type Json = Record<string, any>;
 const hosted = import.meta.env.VITE_HOSTED_MODE === 'true';
-const tabs = ['Generate','Decode','History','Paths','Health','Help', ...(hosted ? [] : ['Test Lab'])];
-const tabIcons: Record<string, string> = {Generate:'⌘', Decode:'⊞', History:'◷', Paths:'⌁', Health:'◉', Help:'?', 'Test Lab':'⚗'};
+const tabs = ['Generate','Operations','API Connections','Decode','History','Paths','Health','Help', ...(hosted ? [] : ['Test Lab'])];
+const tabIcons: Record<string, string> = {Generate:'⌘', Operations:'◎', 'API Connections':'⇄', Decode:'⊞', History:'◷', Paths:'⌁', Health:'◉', Help:'?', 'Test Lab':'⚗'};
 function requestKey(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');}
 const bits = [['Timestamp',41],['Version',4],['Latitude',19],['Longitude',20],['Altitude',12],['Speed',8],['Class',4],['Worker',10],['Sequence',10]] as const;
 function download(name:string, data:string) {const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -64,10 +66,12 @@ function App(){
  }
  const healthy=nodes.filter(n=>n.available).length;
  return <div className="shell"><aside><a className="brand" href="#" onClick={e=>e.preventDefault()}><span className="brandmark">S</span> spatial<span className="brand-id">id</span></a><div className="workspace-label">DEVELOPER WORKSPACE</div><nav>{tabs.map((name,i)=><button className={tab===name?'active':''} key={name} onClick={()=>{setTab(name);setLiveMap(false);setError('');setNotice('')}}><span className="nav-icon">{tabIcons[name]}</span>{name}<span className="nav-number">0{i+1}</span></button>)}</nav><div className="sidebar-bottom"><span className="small-label">CONNECTION</span><p><span className={healthy?'dot':'dot offline'}/> {healthy?`${healthy} backend${healthy>1?'s':''} ready`:'Waiting for backend'}</p>{!publicApi && <label>API token <input type="password" placeholder={hosted ? 'Enter your API token' : 'Optional for local mode'} value={apiToken} onChange={e=>setApiToken(e.target.value)}/></label>}<div className="version">128-bit format · v1<br/>Console 0.3 / {hosted ? 'hosted environment' : 'local environment'}</div></div></aside>
- <main><header><div><span className="eyebrow">SPATIAL EVENT INFRASTRUCTURE</span><h1>{tab==='Generate'?'Every event, uniquely identified.':tab==='Decode'?'See inside an ID.':tab==='History'?'Your events, preserved.':tab==='Paths'?'Connect events into a trusted path.':tab==='Health'?'A pulse on your system.':tab==='Help'?'Get started with Spatial ID.':'Test the unexpected.'}</h1><p>{tab==='Generate'?'Turn a coordinate into a durable, time-ordered identity.':tab==='Decode'?'Inspect the timestamp, spatial cells, and worker behind any ID.':tab==='History'?'Browse recorded vehicle states, including late-arriving samples.':tab==='Paths'?'Validate consecutive movement and find an A* route across accepted segments.':tab==='Health'?'Live readiness and process metrics, refreshed every five seconds.':tab==='Help'?'Save a point, connect your application, and retrieve its values.':'Measure throughput and observe recovery under controlled network faults.'}</p></div><span className="environment">{hosted ? '● HOSTED' : '● LOCAL / TEST'}</span></header>
- {tab!=='Help' && <section className="summary"><div><span>IDENTIFIER WIDTH</span><strong>128 <small>bits</small></strong></div><div><span>SPATIAL RESOLUTION</span><strong>≈38 <small>m at equator</small></strong></div><div><span>DURABILITY</span><strong>Commit <small>before response</small></strong></div></section>}
+ <main><header><div><span className="eyebrow">SPATIAL EVENT INFRASTRUCTURE</span><h1>{tab==='API Connections'?'Connect. Call. Inspect.':tab==='Operations'?'Your fleet, in view.':tab==='Generate'?'Every event, uniquely identified.':tab==='Decode'?'See inside an ID.':tab==='History'?'Your events, preserved.':tab==='Paths'?'Connect events into a trusted path.':tab==='Health'?'A pulse on your system.':tab==='Help'?'Get started with Spatial ID.':'Test the unexpected.'}</h1><p>{tab==='API Connections'?'One place to connect your service and call every data API.':tab==='Operations'?'Monitor recent positions, spot stale observations, and find nearby vehicles.':tab==='Generate'?'Turn a coordinate into a durable, time-ordered identity.':tab==='Decode'?'Inspect the timestamp, spatial cells, and worker behind any ID.':tab==='History'?'Browse recorded vehicle states, including late-arriving samples.':tab==='Paths'?'Validate consecutive movement and find an A* route across accepted segments.':tab==='Health'?'Live readiness and process metrics, refreshed every five seconds.':tab==='Help'?'Save a point, connect your application, and retrieve its values.':'Measure throughput and observe recovery under controlled network faults.'}</p></div><span className="environment">{hosted ? '● HOSTED' : '● LOCAL / TEST'}</span></header>
+ {tab!=='Help' && tab!=='Operations' && tab!=='API Connections' && <section className="summary"><div><span>IDENTIFIER WIDTH</span><strong>128 <small>bits</small></strong></div><div><span>SPATIAL RESOLUTION</span><strong>≈38 <small>m at equator</small></strong></div><div><span>DURABILITY</span><strong>Commit <small>before response</small></strong></div></section>}
  {error&&<div className="message error" role="alert">{error} <button onClick={()=>setError('')}>Dismiss</button></div>}{notice&&<div className="message success" role="status">{notice}</div>}
  {tab==='Help' && <Help navigate={openHelpDestination}/>}
+ {tab==='Operations' && <Operations request={request}/>}
+ {tab==='API Connections' && <ApiConnections initialToken={apiToken}/>}
  {tab==='Generate'&&<div className="two-column"><section className="panel"><div className="panel-title"><h2>Spatial event</h2><span className="badge">INPUT</span></div><CurrentLocation latitude={form.latitude} longitude={form.longitude} disabled={busy||timedActive}
    onBusy={setLocating} onLocation={location=>setForm(current=>({...current,
      latitude:String(location.latitude),longitude:String(location.longitude),

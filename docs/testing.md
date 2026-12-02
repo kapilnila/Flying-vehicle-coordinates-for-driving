@@ -12,6 +12,8 @@ tests prove behavior across real processes, networks, browsers, and PostgreSQL.
 | Storage | Atomicity, leases, fencing, retries, history, migrations | `python -m pytest tests/test_storage.py` |
 | API | Strict JSON, auth, deadlines, overload, error shape, path routes | `python -m pytest tests/test_api.py` |
 | Trajectory | Haversine/3D distance, discontinuities, ordering, A* | `python -m pytest tests/test_trajectory.py` |
+| Operations | Latest fleet observations, freshness, radius queries, truncation, access | `python -m pytest tests/test_operations.py` |
+| API console/import | Service connections, mapped external JSON, uncertain commits, paging, token isolation | `npx playwright test tests/api-connections.spec.ts` in the browser container |
 | Crash | Exit before commit and after commit/before response | `python -m pytest tests/test_crashes.py` |
 | Test Lab | Bounds, reconciliation, one-run limit, watchdog expiry | `python -m pytest tests/test_lab.py` |
 | Live HTTP | Two replicas, retry contention, client disconnect | `python -m pytest tests/test_network.py` in Compose |

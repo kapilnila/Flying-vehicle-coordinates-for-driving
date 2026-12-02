@@ -162,6 +162,8 @@ Detailed setup instructions, environment variables, and troubleshooting are in
 | Screen | Purpose |
 |---|---|
 | Generate | Submit spatial fields and durable batches; copy or export IDs |
+| Operations | Monitor fleet freshness, search nearby vehicles, and follow movement |
+| API Connections | Connect APIs, inspect responses, and map/import external GPS or fleet JSON |
 | Decode | Inspect every encoded field and approximate spatial cell |
 | History | Search by vehicle and capture time, page results, inspect and export |
 | Paths | Analyze trajectories or optionally follow a vehicle on a live map |
@@ -169,6 +171,8 @@ Detailed setup instructions, environment variables, and troubleshooting are in
 | Test Lab | Run bounded load/fault scenarios, cancel, watch recovery, download reports |
 
 IDs remain strings in the browser to avoid JavaScript's integer precision limit.
+See [Fleet monitoring](docs/fleet-monitoring.md) for freshness, radius queries,
+paging, and search completeness limits.
 If `API_TOKEN` is configured, enter it in the sidebar. The Test Lab uses a
 separate `TEST_TOKEN` so operational data access and destructive test controls
 can be managed independently.
@@ -264,6 +268,11 @@ service enforces leases and fencing at runtime; backup recovery still requires
 the operator procedure in [Operations and recovery](docs/operations.md).
 
 ## Testing and measured results
+
+The 2 December fleet-monitoring update passed all 134 Python tests, the new
+Operations browser journey, and 11 existing generation/live-map browser checks.
+See the dated [verification report](docs/verification.md) for query-plan findings
+and the exact scope of these checks.
 
 The verified development run completed:
 
