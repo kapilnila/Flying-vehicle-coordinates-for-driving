@@ -2,6 +2,8 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {Icon, SpatialMark, type IconName} from './Icons';
 import manropeLicense from './assets/fonts/Manrope-OFL.txt?url';
 import monoLicense from './assets/fonts/IBM-Plex-Mono-OFL.txt?url';
+import syneLicense from './assets/fonts/Syne-OFL.txt?url';
+import {AppearanceSettings} from './AppearanceSettings';
 
 const tools = [
   {name:'Operations',icon:'operations',group:'Workspace',detail:'Fleet visibility and nearby vehicles'},
@@ -45,7 +47,7 @@ export function Workspace({active,hosted,healthy,publicApi,apiToken,onToken,navi
   return <div className="shell">
     <a className="skip-link" href="#workspace-main">Skip to workspace</a>
     <aside className="sidebar">
-      <a className="brand" href="#" aria-label="Spatial ID home" onClick={e=>{e.preventDefault();navigate('Generate')}}><SpatialMark/><span>spatial<span className="brand-id">id</span><small>FIELDWORK</small></span></a>
+      <a className="brand" href="#" aria-label="Spatial ID home" onClick={e=>{e.preventDefault();navigate('Generate')}}><SpatialMark/><span>spatial<span className="brand-id">id</span><small>SPATIAL STUDIO</small></span></a>
       <div className="workspace-switcher"><span className="workspace-avatar"><Icon name="globe" size={18}/></span><span><strong>{hosted?'Connected workspace':'Local workspace'}</strong><small>{hosted?'Hosted service':'Development'}</small></span></div>
       <nav aria-label="Main navigation">{['Workspace','Developer','System'].map(section=><div className="nav-group" key={section}><span className="nav-label">{section}</span>
         {available.filter(t=>t.group===section).map(tool=><button key={tool.name} className={active===tool.name?'active':''} aria-current={active===tool.name?'page':undefined} onClick={()=>navigate(tool.name)}><Icon name={tool.icon as IconName} size={19}/><span>{tool.name}</span>{active===tool.name&&<span className="active-indicator"/>}</button>)}
@@ -58,10 +60,11 @@ export function Workspace({active,hosted,healthy,publicApi,apiToken,onToken,navi
     <div className="workspace">
       <div className="topbar"><div className="breadcrumb"><Icon name="layers" size={16}/><span>{group}</span><span className="breadcrumb-divider">/</span><strong>{active}</strong></div>
         <button className="workspace-search" ref={search} onClick={()=>{setQuery('');setSelected(0);setCommandOpen(true)}}><Icon name="search" size={17}/><span>Jump to a tool</span><kbd>Ctrl K</kbd></button>
+        <AppearanceSettings/>
         <div className="topbar-meta"><time dateTime={now.toISOString()}>{now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'})}<span> UTC</span></time><span className="environment">{hosted?'Hosted':'Local'}</span></div>
       </div>
       <main id="workspace-main" tabIndex={-1}>{children}</main>
-      <footer className="workspace-footer"><span><SpatialMark/> Spatial ID <span className="footer-divider">/</span> Event infrastructure</span><span>Capture time and generation time are stored separately.</span><span className="font-credits">Type: <a href={manropeLicense} target="_blank" rel="noreferrer">Manrope</a> / <a href={monoLicense} target="_blank" rel="noreferrer">IBM Plex Mono</a></span></footer>
+      <footer className="workspace-footer"><span><SpatialMark/> Spatial ID <span className="footer-divider">/</span> Spatial Studio</span><span>Capture time and generation time are stored separately.</span><span className="font-credits">Type: <a href={syneLicense} target="_blank" rel="noreferrer">Syne</a> / <a href={manropeLicense} target="_blank" rel="noreferrer">Manrope</a> / <a href={monoLicense} target="_blank" rel="noreferrer">Plex</a></span></footer>
     </div>
     <dialog ref={dialog} className="command-dialog" aria-label="Jump to a tool" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}}>
       <div className="command-search"><Icon name="search"/><input aria-label="Find a tool" autoFocus placeholder="Where would you like to go?" value={query}

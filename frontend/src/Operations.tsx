@@ -32,7 +32,7 @@ function FleetPlot({items, select}:{items:Vehicle[]; select:(item:Vehicle)=>void
     <svg viewBox="0 0 640 340" role="group" aria-label="Fleet coordinate overview">
       <defs><clipPath id="fleet-plot-clip"><rect x="58" y="38" width="554" height="264"/></clipPath></defs>
       {ticks.map(t=><g key={t}>
-        <path d={`M${70+t*530} 50V290M70 ${50+t*240}H600`} stroke="#c7d9bb" strokeWidth=".6" fill="none"/>
+        <path d={`M${70+t*530} 50V290M70 ${50+t*240}H600`} stroke="var(--grid, #c7d9bb)" strokeWidth=".6" fill="none"/>
         <text x={70+t*530} y="316" textAnchor="middle">{(((left+t*width+540)%360)-180).toFixed(3)}°</text>
         <text x="57" y={294-t*240} textAnchor="end">{(bottom+t*height).toFixed(3)}°</text>
       </g>)}
@@ -40,7 +40,7 @@ function FleetPlot({items, select}:{items:Vehicle[]; select:(item:Vehicle)=>void
       <g clipPath="url(#fleet-plot-clip)">{items.map(v=><g key={v.vehicle_id} role="button" tabIndex={0} aria-label={`Select ${v.vehicle_id}`}
         onClick={()=>choose(v)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(v)}}}>
         <title>{v.vehicle_id}: {v.latitude}, {v.longitude} · {v.freshness}</title>
-        {selected===v.vehicle_id&&<circle cx={x(v)} cy={y(v)} r="14" fill="none" stroke="#477a4b" strokeOpacity=".4"/>}
+        {selected===v.vehicle_id&&<circle cx={x(v)} cy={y(v)} r="14" fill="none" stroke="var(--accent, #477a4b)" strokeOpacity=".4"/>}
         <circle cx={x(v)} cy={y(v)} r="6" className={`fleet-dot ${v.freshness}`}/>
         {(items.length<=10||selected===v.vehicle_id)&&<text className="fleet-label" x={x(v)+10} y={y(v)-11}>{v.vehicle_id.length>20?v.vehicle_id.slice(0,17)+'…':v.vehicle_id}</text>}
       </g>)}</g>

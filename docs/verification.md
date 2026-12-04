@@ -1,7 +1,40 @@
 # Verification report
 
-Executed locally through 2 December 2026. These are measured smoke-test results, not
+Executed locally through 4 December 2026. These are measured smoke-test results, not
 production capacity guarantees. No hosted CI execution is claimed.
+
+## Spatial Studio appearance checks — 4 December 2026
+
+The TypeScript/Vite production build passed and the local Docker gateway was
+rebuilt. The complete Chromium suite passed 36 tests, with nine environment-gated
+tests skipped for the same separate-server, hosted/public, operator-credential,
+and timed-API configurations described below. Enabled tests exercised real
+generation/history and the existing import, fleet, live-map, and retry journeys.
+
+Five new appearance cases covered Midnight/Daylight and accent persistence,
+reset, invalid preferences, blocked storage, system reduced motion, an
+input-driven globe marker, bundled Syne availability, dialog focus, and mobile
+bounds. The preference tests verified that credentials were not saved and
+appearance changes submitted no observations. Desktop and 390-pixel mobile
+screenshots were inspected for Generate, Operations, API Connections, Health,
+and the settings panel. Daylight/Violet was inspected separately. Review found
+and corrected a clipped sidebar wordmark and faint globe lines in Daylight.
+
+After those refinements, all seven focused appearance/workspace checks passed
+again. The rebuilt gateway returned HTTP 200 for the document, theme stylesheet,
+and bundled Syne font. The final desktop/mobile screenshots were reviewed.
+
+The implementation and preference contract are documented in
+[frontend/DESIGN.md](../frontend/DESIGN.md). Screenshot artifacts are generated
+under the ignored `frontend/test-results/` directory. Reproduce the focused checks
+against the running local stack with:
+
+```powershell
+$env:WEB_PORT='18081'
+$env:TEST_TOKEN='choose-a-local-test-token'
+docker compose -p spatial-id-acceptance -f compose.yaml -f compose.test.yaml up -d --build --no-deps --wait gateway
+docker compose -p spatial-id-acceptance -f compose.yaml -f compose.test.yaml --profile test run --build --no-deps --rm browser-tests npx playwright test tests/appearance.spec.ts tests/workspace.spec.ts --workers=2
+```
 
 ## Fieldwork interface checks — 2 December 2026
 

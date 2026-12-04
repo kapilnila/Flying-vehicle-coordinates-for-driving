@@ -1,6 +1,6 @@
 import type {CSSProperties, ReactNode} from 'react';
 
-export type IconName = 'generate'|'operations'|'connections'|'decode'|'history'|'paths'|'health'|'help'|'lab'|'search'|'close'|'layers'|'globe'|'check'|'location'|'copy';
+export type IconName = 'generate'|'operations'|'connections'|'decode'|'history'|'paths'|'health'|'help'|'lab'|'search'|'close'|'layers'|'globe'|'check'|'location'|'copy'|'moon'|'sun';
 const paths:Record<IconName,ReactNode> = {
   generate:<><path d="M12 3v5m0 8v5M3 12h5m8 0h5"/><circle cx="12" cy="12" r="4"/></>,
   operations:<><rect x="3" y="3" width="7" height="7" rx="1.5"/><path d="M14 3h7v7h-7zM3 14h7v7H3z"/><circle cx="17.5" cy="17.5" r="3.5"/></>,
@@ -18,6 +18,8 @@ const paths:Record<IconName,ReactNode> = {
   check:<path d="m5 12 4 4L19 6"/>,
   location:<><path d="M18 10c0 5-6 11-6 11S6 15 6 10a6 6 0 1 1 12 0Z"/><circle cx="12" cy="10" r="2"/></>,
   copy:<><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V4H4v11h4"/></>,
+  moon:<path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>,
+  sun:<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></>,
 };
 
 export function Icon({name,size=20,style}:{name:IconName;size?:number;style?:CSSProperties}){
@@ -26,6 +28,6 @@ export function Icon({name,size=20,style}:{name:IconName;size?:number;style?:CSS
 
 export function SpatialMark(){
   return <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="10" fill="currentColor"/>
-    <path d="m20 8 11 7-11 7-11-7 11-7Z" stroke="#e8f3ed" strokeWidth="1.5"/><path d="m9 21 11 7 11-7M9 27l11 7 11-7" stroke="#c5e8a4" strokeWidth="1.5" strokeLinecap="round"/>
+    <path d="m20 8 11 7-11 7-11-7 11-7Z" stroke="var(--accent-ink, #e8f3ed)" strokeWidth="1.5"/><path d="m9 21 11 7 11-7M9 27l11 7 11-7" stroke="var(--accent-ink, #c5e8a4)" strokeWidth="1.5" strokeLinecap="round"/>
   </svg>;
 }

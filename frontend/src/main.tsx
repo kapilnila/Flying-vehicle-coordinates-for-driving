@@ -12,6 +12,7 @@ import {ObservationPreview} from './ObservationPreview';
 import {Icon} from './Icons';
 import {createRoot} from 'react-dom/client';
 import './style.css';
+import './studio.css';
 
 type Json = Record<string, any>;
 const hosted = import.meta.env.VITE_HOSTED_MODE === 'true';
@@ -68,7 +69,7 @@ function App(){
  function navigate(destination:string){setTab(destination);setLiveMap(false);setError('');setNotice('');window.scrollTo(0,0)}
  const healthy=nodes.filter(n=>n.available).length;
  return <Workspace active={tab} hosted={hosted} healthy={healthy} publicApi={publicApi} apiToken={apiToken} onToken={setApiToken} navigate={navigate}>
- <header className="page-header"><div><span className="eyebrow">{pageInfo[tab].kicker}</span><h1>{pageInfo[tab].title}</h1><p>{pageInfo[tab].description}</p></div>
+ <header className="page-header"><div><span className="eyebrow">{pageInfo[tab].kicker}</span><h1>{pageInfo[tab].title.split(' ').slice(0,-1).join(' ')}{' '}<span className="title-accent">{pageInfo[tab].title.split(' ').at(-1)}</span></h1><p>{pageInfo[tab].description}</p></div>
    <button className="page-action" onClick={()=>navigate(tab==='Generate'?'History':tab==='API Connections'?'Help':'API Connections')}><Icon name={tab==='Generate'?'history':tab==='API Connections'?'help':'connections'} size={17}/>{tab==='Generate'?'Browse records':tab==='API Connections'?'Integration guide':'Connect a data source'}</button></header>
  {tab==='Generate'&&<div className="format-ribbon"><span><Icon name="layers" size={16}/><strong>128-bit</strong> identifier</span><span><strong>≈38 m</strong> spatial cells</span><span><Icon name="check" size={16}/>Committed before acknowledgment</span><code>FORMAT V1</code></div>}
  {error&&<div className="message error" role="alert">{error} <button onClick={()=>setError('')}>Dismiss</button></div>}{notice&&<div className="message success" role="status">{notice}</div>}
