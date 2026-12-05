@@ -65,7 +65,15 @@ always wins. No image service or map request is needed for the artwork.
 ## Layout and behavior
 
 Desktop uses a fixed-width sticky navigation rail and a fluid workspace. Short
-desktop windows use compact rail spacing. At smaller widths, editing and preview
+desktop windows use compact rail spacing. Headings cap at 44 px at the default
+browser font size, and the top bar is 56 px high. On screens at least 1,280 px
+wide, generation uses three input columns with more width assigned to the form.
+The desktop globe scales within a bounded height so data entry stays prominent.
+The shorter optional capture-time label has an input tooltip explaining Unix
+milliseconds and a placeholder for the server receipt-time default. Keyboard
+focus on the brand uses a rounded, two-pixel violet outline.
+
+At smaller widths, editing and preview
 panels stack; mobile uses horizontally scrollable navigation and contained table
 scrolling. Technical and operational explanations are available near the task or
 in expandable notes. Keyboard focus is visible. The native appearance and tool

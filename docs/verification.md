@@ -1,7 +1,31 @@
 # Verification report
 
-Executed locally through 4 December 2026. These are measured smoke-test results, not
+Executed locally through 6 December 2026. These are measured smoke-test results, not
 production capacity guarantees. No hosted CI execution is claimed.
+
+## Laptop dashboard proportions — 6 December 2026
+
+The compact desktop layout passed its TypeScript/Vite production build and 17
+existing Chromium cases covering appearance, keyboard navigation, responsive
+screens, generation/replay/history, device-location errors and late responses,
+Test Lab reporting, and trajectory routing. The initial responsive run caught
+mobile overflow from the revised sidebar padding; that was corrected before
+the passing run. No backend logic or database format was changed.
+
+A separate browser inspection at device scale factor 2 checked 1440×732,
+1366×768, 1280×800, 1024×768, 900×800, 390×844, and 320×740. There was no
+page-level horizontal overflow. At the three wider laptop sizes, all nine
+observation inputs and the Generate button fit without scrolling. At 1440×732,
+the form began at y=271 and the button ended at y=707; the root font remained
+16 px. Tablet and phone layouts retain normal vertical scrolling. Keyboard
+brand focus remained visible, and appearance/viewport changes made no POSTs.
+
+Midnight, Daylight, mobile, and laptop screenshots were reviewed. The one-off
+inspection report and images are in ignored `frontend/test-results/` as
+`compact-layout-report.json`, `compact-*.png`, and
+`compact-daylight-1440.png`. These are local checks; the live Render site needs
+a deployment of the source changes before it shows this layout. Earlier Python
+test totals and benchmark figures below were not remeasured for this UI change.
 
 ## Spatial Studio appearance checks — 4 December 2026
 
